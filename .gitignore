@@ -1,0 +1,9 @@
+# Episode folders (guest material) and local previews stay on this computer
+episodes/*
+!episodes/_example-drop/
+mockups/
+inbox/*
+!inbox/.gitkeep
+__pycache__/
+*.pyc
+.claude/settings.local.json

@@ -1,0 +1,457 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  The EarlyStage Marketer Podcast — slide templates.
+  DO NOT edit copy here. Copy comes from the episode's JSON files.
+  The renderer (tools/render.py) sets window.SLIDE before this page loads.
+  Templates: dark-overlay, dark-statement, light-card, split-qa, split-mono,
+             quote-collection, resources, quote-card, cta-dotted, cta-cracked
+-->
+<style>
+@font-face{font-family:"Bricolage";src:url("../assets/fonts/BricolageGrotesque.ttf");font-weight:200 800;}
+@font-face{font-family:"InterV";src:url("../assets/fonts/Inter.ttf");font-weight:100 900;font-style:normal;}
+@font-face{font-family:"InterV";src:url("../assets/fonts/Inter-Italic.ttf");font-weight:100 900;font-style:italic;}
+
+:root{
+  --orange-red:#d34200; --marigold:#feab32;
+  --black:#000; --cream:#fffef7; --cream-2:#f1e3b9;
+  --badge-brown:#7a5218; --maroon:#651f00; --pill-grey:#7a7a76; --bar:#7a5000; --hl:#feab32;
+  --W:1080px; --H:1350px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--W);height:var(--H);overflow:hidden;background:#000}
+body.tall{--H:1920px}
+html.sq1,body.sq1{--W:1200px;--H:1200px}
+#slide{position:relative;width:var(--W);height:var(--H);overflow:hidden;font-family:"InterV",sans-serif;color:#fffef7}
+.hl{color:var(--hl)}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;overflow:hidden}
+.shade{position:absolute;inset:0}
+.bric{font-family:"Bricolage",sans-serif;font-weight:700;letter-spacing:-0.5px}
+.abs{position:absolute}
+
+/* ---------- shared pieces ---------- */
+.pod-pill{position:absolute;left:41px;bottom:64px;width:730px;height:100px;border:2.5px solid #000;border-radius:50px;
+  background:var(--pill-grey);color:#000;display:flex;align-items:center;padding-left:66px;font-size:25px;letter-spacing:.3px}
+.arrow-pill{position:absolute;right:33px;bottom:52px;width:232px;height:84px;border-radius:42px;background:#000;display:flex;align-items:center;justify-content:center}
+.arrow-pill svg{width:120px;height:40px}
+.thin-arrow{position:absolute;right:205px;bottom:88px}
+.badge{position:absolute;right:40px;top:85px;width:178px;height:178px}
+.badge svg{position:absolute;inset:0}
+.badge span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bricolage";font-weight:700;font-size:66px;color:#fffef7}
+.name-label{position:absolute;left:255px;top:94px}
+.name-label .back{position:absolute;left:-14px;top:-14px;width:100%;height:100%;background:#000}
+.name-label .front{position:relative;background:var(--cream);color:#111;padding:14px 70px 14px 66px;font-size:28px;line-height:1.45;white-space:nowrap}
+.listen{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+.listen img{height:30px;width:auto}
+.listen img.ytm{height:34px}
+
+.byline{margin-top:26px;padding-top:16px;border-top:3px solid var(--marigold);width:fit-content;font-size:30px;line-height:1.4;color:#fffef7}
+.byline b{font-weight:700}.byline span{font-weight:400}
+.lc .byline-c{margin-top:18px;padding-top:14px;border-top:3px solid var(--marigold);width:fit-content;font-size:28px;line-height:1.35;color:#000}
+.lc .byline-c b{font-weight:700}
+/* ---------- dark-overlay ---------- */
+.dk .text{position:absolute;left:66px;right:80px;bottom:200px}
+.dk .kicker{font-size:36px;margin-bottom:18px;color:#fffef7}
+.dk .headline{font-family:"Bricolage";font-weight:700;font-size:76px;line-height:1.12;color:#fffef7}
+.dk .step-head{font-size:64px;line-height:1.13}
+.dk .body{font-size:31px;line-height:1.45;margin-top:22px;font-weight:500;color:#fffef7}
+.dk .tag{position:absolute;right:33px;bottom:150px;font-family:"Bricolage";font-weight:700;font-size:33px;color:var(--marigold)}
+.dk.tall .text{bottom:260px}
+.dk.top .text{top:110px;bottom:auto}
+.dk.top.tall .text{top:150px}
+.dk.top .badge{top:auto;bottom:215px}
+.dk.top .body{font-size:39px;line-height:1.38;margin-top:18px}
+.dk.top .step-head{font-size:62px}
+.dk.top .headline:not(.step-head){font-size:62px;line-height:1.1}
+.dk.top .text{right:66px}
+.dk.top .nohead .body{font-size:43px;line-height:1.36;margin-top:0}
+
+/* ---------- dark-statement ---------- */
+.st .bar{position:absolute;left:0;right:0;height:40px;background:linear-gradient(90deg,#794c00,#795300)}
+.st .bar.top{top:0}.st .bar.bot{bottom:0}
+.st .pod-pill{background:var(--maroon);color:#fffef7;font-weight:700;width:545px;left:180px;bottom:64px;padding-left:22px;font-size:25px}
+.st .text{position:absolute;left:62px;right:110px;bottom:200px}
+.st .said{font-size:32px;margin-bottom:16px}
+.st .headline{font-family:"Bricolage";font-weight:700;font-size:72px;line-height:1.15}
+.st .cover-head{font-size:80px;left:145px}
+.st.top .text{top:110px;bottom:auto;right:90px}
+.st.top .headline{font-size:60px;line-height:1.12}
+.st.top .badge{top:auto;bottom:205px}
+.st .sbody{margin-top:18px;font-size:30px}
+.st.top .sbody{font-size:36px;line-height:1.35}
+
+/* ---------- light-card ---------- */
+.lc .pod-top{position:absolute;right:57px;top:56px;background:var(--cream);border:2.5px solid #000;border-radius:40px;padding:20px 30px;color:#111;font-size:21px}
+.lc .kicker{position:absolute;left:44px;font-family:"Bricolage";font-weight:700;font-size:32px;color:#fffef7;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.lc .card{position:absolute;background:var(--cream);color:#000;border-radius:6px}
+.lc .cover-card{left:44px;width:835px;bottom:252px;padding:24px 22px 30px}
+.lc .cover-card .headline{font-family:"Bricolage";font-weight:700;font-size:74px;line-height:1.1}
+.lc .tag{position:absolute;left:135px;bottom:150px;font-family:"Bricolage";font-weight:700;font-size:33px;color:var(--marigold)}
+.lc .chev{position:absolute;right:68px;bottom:150px;width:76px;height:76px;border-radius:50%;background:var(--marigold);display:flex;align-items:center;justify-content:center}
+.lc .chev.sm{width:56px;height:56px;bottom:150px;right:66px}
+.lc .h-card{left:107px;right:107px;padding:40px 20px;text-align:center}
+.lc .h-card .headline{font-family:"Bricolage";font-weight:700;font-size:54px;line-height:1.15}
+.lc .b-card{left:105px;right:105px;padding:14px 18px;text-align:center;font-family:"Bricolage";font-weight:400;font-size:37px;line-height:1.35}
+.lc .c-card{left:140px;right:140px;padding:8px 14px;text-align:center;font-family:"InterV";font-size:31px}
+.lc.top .cover-card{top:178px;bottom:auto;width:880px;left:44px}
+.lc.top .cover-card{padding:18px 22px 20px}
+.lc.top .cover-card .headline{font-size:56px;line-height:1.08}
+.lc.top .cover-card .byline-c{margin-top:12px;padding-top:10px;font-size:26px}
+.lc.top .pod-top{left:41px;right:auto;top:auto;bottom:64px}
+.lc.top.cov .pod-top{left:44px;top:56px;bottom:auto}
+.lc.top .tag{display:none}
+.lc.top .chev,.lc.top .chev.sm{bottom:68px;right:57px}
+.lc.top .h-card{padding:16px 20px}
+.lc.top .h-card .headline{font-size:48px;line-height:1.1}
+.lc.top .b-card{font-size:35px;line-height:1.3;padding:10px 18px}
+.lc.top .tag{bottom:150px}
+.lc .stack{position:absolute;left:110px;right:110px;top:150px;display:flex;flex-direction:column;gap:30px}
+.lc .stack .card{position:relative;text-align:center;padding:20px}
+.lc .stack .t{font-family:"Bricolage";font-weight:700;font-size:38px}
+.lc .stack .s{font-family:"Bricolage";font-weight:400;font-size:36px}
+.lc .stack .title{font-family:"Bricolage";font-weight:700;font-size:56px;padding:44px}
+
+/* ---------- split-qa ---------- */
+.sq .half{position:absolute;left:0;width:100%;height:50%;overflow:hidden}
+.sq .half.top{top:0}.sq .half.bot{bottom:0}
+.sq .half img{width:100%;height:100%;object-fit:cover}
+.sq .cap{position:absolute;left:50%;transform:translateX(-50%);bottom:28px;width:max-content;max-width:930px;text-align:center;color:#000;
+  font-size:30px;line-height:1.38;font-weight:500}
+.sq .cap span{background:var(--cap,#feab32);padding:4px 14px;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sq .divider{position:absolute;left:0;right:0;top:50%;height:3px;background:#fffef7;margin-top:-1px}
+.sq.cover{background:var(--cream-2)}
+.sq.cover .ph{position:absolute;left:120px;right:120px;height:590px;border-radius:14px;overflow:hidden}
+.sq.cover .ph img{width:100%;height:100%;object-fit:cover}
+.sq.cover .win{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:560px;background:var(--cream-2);border-radius:44px;padding:118px 44px 46px;text-align:center;color:#000;box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.sq.cover .win .t{font-size:44px;line-height:1.2}
+.sq.cover .win .s{font-size:26px;color:#3a1d00;margin-top:14px;line-height:1.35}
+.sq.cover .dots{position:absolute;left:30px;top:22px;font-size:30px;letter-spacing:2px}
+.sq.cover .x{position:absolute;right:30px;top:20px;font-size:32px;font-weight:300}
+.sq.cover .go{position:absolute;right:30px;top:58px;width:64px;height:64px;border-radius:50%;background:var(--marigold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px}
+
+/* ---------- split-mono ---------- */
+.sm .half{position:absolute;left:0;width:100%;height:50%;overflow:hidden}
+.sm .half.top{top:0}.sm .half.bot{bottom:0}
+.sm .half img{width:100%;height:100%;object-fit:cover}
+.sm .half.bot img{filter:grayscale(1) brightness(.8)}
+.sm .band{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:rgba(20,20,20,.62);padding:26px 36px;text-align:center;
+  font-weight:700;font-size:34px;line-height:1.35;color:#fffef7}
+.sm .logo{position:absolute;right:38px;top:30px;width:120px}
+
+/* ---------- quote-collection ---------- */
+.qc{color:#ffffff}
+.qc .num{position:absolute;right:120px;top:100px;font-style:italic;font-weight:300;font-size:96px;color:var(--cream-2)}
+.qc .text{position:absolute;left:132px;right:90px;bottom:300px}
+.qc .head{font-weight:300;font-size:104px;line-height:1.02;letter-spacing:-4px;margin-bottom:40px}
+.qc .quote{font-size:31px;line-height:1.42;letter-spacing:.6px;font-weight:400}
+.qc .who{margin-top:38px;font-size:20px;line-height:1.4}
+.qc .who b{color:var(--cream-2)} .qc .who i{display:block}
+.qc .foot{position:absolute;left:132px;bottom:58px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:22px}
+.qc .foot img{height:30px}
+.qc .arr{position:absolute;right:110px;bottom:52px}
+.qc.cover .text{bottom:auto;top:330px;left:135px}
+.qc.cover .chead{font-family:"InterV";font-weight:600;font-size:110px;line-height:1.0;letter-spacing:-3px}
+.qc.cover .chead u{text-decoration:none;border-bottom:4px solid var(--marigold)}
+
+/* ---------- resources ---------- */
+.rs .card{position:absolute;left:105px;right:110px;bottom:120px;background:#f1f1f1;border-radius:34px;padding:40px 30px 46px;color:#111}
+.rs .q{font-size:33px;line-height:1.5}
+.rs .q span{background:#d0e6f3;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 6px}
+.rs .att{margin-top:30px;text-align:center;font-style:italic;font-size:20px;line-height:1.5;color:#222}
+.rs .foot{position:absolute;left:120px;bottom:28px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;color:#fffef7}
+.rs .foot img{height:28px}
+.rs.cover{background:url("../assets/props/orange-gradient.png") center/cover}
+.rs.cover .bb{position:absolute;left:-169px;top:-65px;width:1917px}
+.rs.cover .bbtext{position:absolute;left:165px;top:510px;width:760px;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;color:#3b2f13;font-size:68px;line-height:1.08;letter-spacing:-2px}
+.rs.cover .scrib{position:absolute;right:20px;top:345px;width:220px;transform:rotate(14deg);color:#333;font-size:20px;text-align:center;font-family:"Comic Sans MS","Bricolage",cursive}
+.rs.cover .star{position:absolute;left:160px;top:370px;font-size:120px;color:#a01d0d;line-height:1}
+
+/* ---------- quote-card ---------- */
+.qd{background:#feab32}
+.qd .line{position:absolute;border:4px solid #fffef7;border-radius:44px}
+.qd .paper{position:absolute;left:-40px;top:200px;width:980px;height:880px;transform:rotate(9deg);transform-origin:center;
+  background:#f1e3b9;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.qd .paper::after{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .35  0 0 0 .5 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.qd .tape{position:absolute;left:440px;top:110px;width:190px;height:330px;transform:rotate(38deg);background:rgba(241,227,185,.85);mix-blend-mode:multiply}
+.qd .tape::after{content:"";position:absolute;inset:0;opacity:.6;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='c'><feTurbulence type='turbulence' baseFrequency='.05' numOctaves='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.4'/></filter><rect width='200' height='200' filter='url(%23c)'/></svg>")}
+.qd .qm{position:absolute;font-family:"Bricolage";font-weight:800;font-size:420px;line-height:.8;height:200px;overflow:visible;color:var(--marigold);text-shadow:-5px -4px 0 #000}
+.qd .qtext{position:absolute;left:82px;top:420px;width:640px;color:#111;font-size:42px;line-height:1.36}
+.qd .qname{position:absolute;left:82px;top:880px;width:486px;height:84px;border:4px solid #fffef7;border-radius:42px;display:flex;align-items:center;padding-left:42px;color:#111;font-weight:700;font-size:30px}
+.qd .cut{position:absolute;right:0;bottom:0;width:540px;height:720px;object-fit:contain;object-position:right bottom}
+.qd .qname,.qd .foot,.qd .qtext{z-index:2}
+.qd .foot{position:absolute;left:36px;bottom:30px;color:#000}
+.qd .foot .pn{font-family:"Bricolage";font-weight:700;font-size:32px;margin-bottom:16px}
+.qd .foot .listen{color:#000}
+
+/* ---------- qa-captions: full-page photo, caption pill (the cover-less Q&A) ---------- */
+.qa .cap{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;width:max-content;max-width:940px;text-align:center;color:#000;font-size:38px;line-height:1.55;font-weight:500}
+.qa.tall .cap{bottom:300px}
+.qa .cap .who{font-size:26px;font-weight:700;color:#fffef7;margin-top:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.qa.top .cap{top:130px;bottom:auto}
+.qa:not(.top) .cap{bottom:110px}
+.qa .cap span{background:var(--marigold);padding:4px 16px;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* ---------- quote-square: 1200x1200 quote cards, two looks ---------- */
+.qs{position:absolute;inset:0;overflow:hidden}
+.qs.a{background:#feab32 url("../assets/props/quote-bg-orange.png") center/cover}.qs.b{background:#ffe1b2 url("../assets/props/quote-bg-cream.png") center/cover}
+.qs .grain{position:absolute;inset:0;opacity:.22;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .3  0 0 0 0 .1  0 0 0 .6 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>")}
+.qs .rect{position:absolute;left:120px;top:287px;width:960px;height:498px;background:#d34300}
+.qs .clip{position:absolute;left:120px;top:60px;width:960px;height:725px;overflow:hidden}
+.qs .clip img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:580px;width:auto;filter:grayscale(1) contrast(1.18) brightness(.9)}
+.qs .qm{position:absolute;left:150px;top:178px;font-family:"Bricolage";font-weight:800;font-size:520px;line-height:.8;height:230px;overflow:visible;color:#fff}
+.qs .q{position:absolute;left:120px;top:828px;width:960px;font-family:"InterV";font-weight:700;font-size:40px;line-height:1.32;letter-spacing:.6px;text-transform:uppercase}
+.qs .who{position:absolute;left:120px;top:1012px;font-family:"InterV";font-size:20px;line-height:1.45}
+.qs .who b{font-weight:700}.qs .who i{font-weight:400}
+.qs.a .q,.qs.a .who{color:#fff}.qs.b .q,.qs.b .who{color:#d34300}
+/* ---------- cta ---------- */
+.cd{background-color:var(--marigold);background-image:radial-gradient(circle,rgba(255,240,205,.9) 6px,transparent 7px);background-size:75px 75px;background-position:20px 20px}
+.cd .shadow{position:absolute;left:-20px;top:70px;width:920px;height:1100px;background:#000;border-radius:0 46px 46px 0}
+.cd .card{position:absolute;left:-20px;top:98px;width:888px;height:1060px;background:var(--cream);border-radius:0 40px 40px 0;color:#000;padding:180px 60px 0 70px}
+.cd .heart{position:absolute;right:120px;top:130px;width:118px;height:118px}
+.cd .h{font-family:"Bricolage";font-weight:700;font-size:70px;line-height:1.12}
+.cd .h em{font-style:normal;color:var(--orange-red)}
+.cd .p{font-size:35px;line-height:1.42;margin-top:60px}
+.cd .pn{font-weight:800;font-size:23px;margin-top:50px;margin-left:58px}
+.cd .listen{margin-top:16px;margin-left:58px;color:#000}
+.cd .lss{position:absolute;left:550px;top:1160px;width:350px;height:86px;border:2.5px solid #000;border-radius:43px;background:var(--cream-2);color:#000;display:flex;align-items:center;justify-content:center;font-family:"Bricolage";font-weight:700;font-size:25px}
+.cc{background:#f2b531}
+.cc .crack{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;mix-blend-mode:multiply}
+.cc .heart{position:absolute;right:62px;top:175px;width:118px;height:118px}
+.cc .h{position:absolute;left:84px;right:90px;top:380px;font-family:"Bricolage";font-weight:700;font-size:58px;line-height:1.2;color:#000}
+.cc .pn{position:absolute;left:84px;font-weight:800;font-size:24px;color:#000}
+.cc .listen{position:absolute;left:84px;color:#000}
+.cc .lss{position:absolute;right:30px;bottom:30px;width:350px;height:86px;border:2.5px solid #000;border-radius:43px;background:var(--cream-2);color:#000;display:flex;align-items:center;justify-content:center;font-family:"Bricolage";font-weight:700;font-size:25px}
+</style>
+</head>
+<body>
+<div id="slide"></div>
+<script>
+const S = window.SLIDE || {};
+const QC = window.QC = [];
+const root = document.getElementById('slide');
+if (S.tall) document.body.classList.add('tall');
+if (S.square) { document.body.classList.add('sq1'); document.documentElement.classList.add('sq1'); }
+const A = S.assets || '../assets';
+
+// {word} → highlighted; *word* → emphasis (orange-red on CTA)
+function fmt(t){ if(!t) return ''; return String(t)
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/\{([^}]+)\}/g,'<span class="hl">$1</span>')
+  .replace(/\*([^*]+)\*/g,'<em>$1</em>')
+  .replace(/&lt;(\/?)(u|br)>/g,'<$1$2>').replace(/&lt;br\s*\/?&gt;/g,'<br>'); }
+function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; }
+function scallop(color,points=16,inner=0.86){
+  let d=''; const n=points*2;
+  for(let i=0;i<=n*4;i++){const a=i/(n*4)*Math.PI*2;const r=50*(inner+(1-inner)*(0.5+0.5*Math.cos(a*points)));
+    d+=(i?'L':'M')+(50+r*Math.sin(a)).toFixed(2)+' '+(50-r*Math.cos(a)).toFixed(2);}
+  return `<svg viewBox="0 0 100 100"><path d="${d}Z" fill="${color}"/></svg>`;}
+const HEART='<svg viewBox="0 0 100 100" style="position:absolute;left:28%;top:28%;width:44%;height:44%"><path d="M50 88 C20 66 6 50 6 32 C6 18 17 8 30 8 C39 8 46 13 50 20 C54 13 61 8 70 8 C83 8 94 18 94 32 C94 50 80 66 50 88Z" fill="#f1e3b9"/></svg>';
+const ARROW='<svg viewBox="0 0 120 40"><path d="M5 20 H112 M96 6 L112 20 L96 34" stroke="#ddd" stroke-width="2.4" fill="none"/></svg>';
+const CHEV='<svg viewBox="0 0 40 40" width="46%"><path d="M9 9 L20 20 L9 31 M21 9 L32 20 L21 31" stroke="#fffef7" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function listen(){ return `<div class="listen">Listen on <img src="${A}/badges/spotify.png"><img src="${A}/badges/youtube.png"><img src="${A}/badges/apple-podcasts.png"><img class="ytm" src="${A}/badges/youtube-music.png"></div>`; }
+// No-photo backgrounds. Every stop below was measured from the published sample for that template
+// (samples/*.pdf): the tone the darkened or bright photo gives the slide. Never invent a colour here.
+const FB={
+  'dark-overlay':['#62584c','#5d564c','#564d43','#463c33','#3f342b','#392f27'],      // Lessons From Reme
+  'dark-statement':['#686258','#665b51','#615449','#56493f','#4c3d35','#4c3d35'],    // Reme - 3
+  'light-card':['#d3cbb8','#d2c1af','#c9b59b','#8a6f5c','#4d352d','#4d352d'],      // Template 3
+  'quote-collection':['#5d6265','#636171','#46433e','#3b3435','#332f33','#272727'], // Marketers Advice on Career Growth
+  'resources':['#c1b7ac','#b0aaa9','#81948d','#6a768a','#586372','#4d5763'],        // Best Resources for Marketers
+  'split-qa':['#6f82a8','#6983ad','#61756c','#545f5e','#4b5476','#363e6b'],         // Inner Work with Gigii
+  'split-mono-top':['#51627e','#4e6383','#414b53','#414e3b','#292a2a','#11141a'],   // Takeaways from Gigii
+  'split-mono-bot':['#292a2a','#4b4b4d','#101013','#363639','#545556','#5d5e5f']
+};
+function fbBg(key){ const c=FB[key]||FB['dark-overlay']; return `linear-gradient(180deg,${c.map((x,i)=>x+' '+Math.round(i/(c.length-1)*100)+'%').join(',')})`; }
+function img(p,pos,extra,key){ // plain image for split layouts
+  if(p) return `<img src="${p}" style="object-position:${pos||'50% 30%'};${extra||''}">`;
+  QC.push('NOTE: no photo, used the template sample tone as background.');
+  return `<div style="width:100%;height:100%;background:${fbBg(key)}"></div>`; }
+function tp(x){ x=String(x||''); return /[.?!]$/.test(x)?x:x+'.'; }
+function byline(s){ return s.name?`<div class="byline"><b>${fmt(s.name)}</b><br><span>${fmt(s.role||'')}</span></div>`:''; }
+function photo(p,pos,key,geo){
+  // Wide webcam photos: show the whole picture at a natural size (no zoom, so it stays sharp), place the face
+  // in the upper part of the slide and fade the bottom into the template's own dark tone, where the text sits.
+  S.filled=false; S.faceTop=null;
+  if(p && geo && geo.ar>1.15 && geo.fx!=null && ['dark-overlay','light-card','dark-statement'].includes(key)){
+    // Fill the whole frame like Canva: scale the wide photo to the slide height and trim the sides, face kept in view.
+    // No blur, no colour band. The face sits in the middle of the slide, so text goes in the empty space above it.
+    const H=S.tall?1920:1350, W=1080, Wp=Math.round(H*geo.ar);
+    const left=Math.max(W-Wp,Math.min(0,Math.round(W/2-geo.fx*Wp)));
+    S.filled=true; S.faceTop=Math.round(geo.ht!=null ? geo.ht*H : (geo.fy-(geo.fh||0.4)/2)*H-130);   // top of the head
+    return `<img class="photo" src="${p}" style="left:${left}px;top:0;width:${Wp}px;height:${H}px;max-width:none">`;
+  }
+  if(p && geo && geo.ar>1.15 && geo.fx!=null && key!=='dark-overlay'){
+    const H=S.tall?1920:1350, W=1080, Hp=Math.round(H*(S.tall?0.62:0.75)), Wp=Math.round(Hp*geo.ar);
+    const top=Math.min(0,Math.round((S.tall?0.30:0.35)*H-geo.fy*Hp));
+    const left=Math.max(W-Wp,Math.min(0,Math.round(W/2-geo.fx*Wp)));
+    // below the picture: the bottom strip of the same photo, stretched and blurred, so the picture simply carries on
+    // (no coloured band). It is mirrored out of the bottom edge, so shirt and background continue naturally.
+    const bot=top+Hp, ext=H-bot+80, k=ext/(0.10*Hp);
+    return `<div class="photo" style="background:#111"><img src="${p}" style="position:absolute;left:${left}px;top:${top}px;width:${Wp}px;height:${Hp}px;max-width:none"><div style="position:absolute;left:${left}px;top:${bot-60}px;width:${Wp}px;height:${ext+60}px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 90px);mask-image:linear-gradient(180deg,transparent,#000 90px)"><div style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;filter:blur(26px) brightness(.7);transform:scale(1.15)"><img src="${p}" style="position:absolute;left:0;top:${60-0.90*Hp*k}px;width:${Wp}px;height:${Hp*k}px;max-width:none"></div></div></div>`;
+  }
+  if(p) return `<img class="photo" src="${p}" style="object-position:${pos||'50% 30%'}">`;
+  QC.push('NOTE: no photo, used the template sample tone as background.');
+  return `<div class="photo" style="background:${fbBg(key)}"></div>`; }
+const lim=()=> S.faceTop? S.faceTop-40 : (S.tall?1920:1350)*0.40;
+function shade(level){
+  if(S.filled){ const a=level==null?0.5:level; return `<div class="shade" style="background:linear-gradient(180deg,rgba(0,0,0,${(a*.85).toFixed(2)}) 0%,rgba(0,0,0,${(a*.6).toFixed(2)}) 34%,rgba(0,0,0,0) 56%,rgba(0,0,0,${(a*.5).toFixed(2)}) 100%)"></div>`; } // level 0..1 from frame brightness; darker photos need less shade
+  const a=level==null?0.5:level; return `<div class="shade" style="background:linear-gradient(180deg,rgba(0,0,0,${(a*.55).toFixed(2)}) 0%,rgba(0,0,0,${(a*.8).toFixed(2)}) 45%,rgba(0,0,0,${Math.min(.92,a*1.35).toFixed(2)}) 100%)"></div>`; }
+const POD='THE EARLYSTAGE MARKETER PODCAST';
+
+const T = {
+'dark-overlay'(s){
+  let h=photo(s.photo,s.photo_pos,'dark-overlay',s.photo_geo)+(s.photo?shade(s.shade):'');
+  if(s.kind==='cover'){
+    h+=`<div class="text" data-fit="${S.filled?(S.tall?760:480):560}"><div class="headline">${fmt(s.headline)}</div>${byline(s)}</div>`;
+    if(s.tag) h+=`<div class="tag">${fmt(s.tag)}</div>`;
+  } else {
+    if(s.number) h+=`<div class="badge">${scallop('#7a5218')}<span>${String(s.number).padStart(2,'0')}</span></div>`;
+    h+=`<div class="text ${s.headline?'':'nohead'}" data-fit="${S.filled?(S.tall?760:480):520}">${s.headline?`<div class="headline step-head">${fmt(s.headline)}</div>`:''}${s.body?`<div class="body">${fmt(s.body)}</div>`:''}${s.closing?`<div class="body" style="margin-top:14px">${fmt(s.closing)}</div>`:''}</div>`;
+  }
+  h+=`<div class="pod-pill">${POD}</div><div class="arrow-pill">${ARROW}</div>`;
+  return `<div class="dk ${S.tall?'tall':''} ${S.filled?'top':''}" style="position:absolute;inset:0">${h}</div>`;
+},
+'dark-statement'(s){
+  let h=photo(s.photo,s.photo_pos,'dark-statement',s.photo_geo)+(s.photo?shade(s.shade):'')+'<div class="bar top"></div><div class="bar bot"></div>';
+  if(s.number) h+=`<div class="badge">${scallop('#7a5218')}<span>${String(s.number).padStart(2,'0')}</span></div>`;
+  if(s.kind==='cover') h+=`<div class="text" data-fit="${S.filled?480:620}" style="left:145px"><div class="headline" style="font-size:80px">${fmt(s.headline)}</div>${byline(s)}</div>`;
+  else h+=`<div class="text" data-fit="${S.filled?Math.min(440,lim()-110):420}">${s.said?`<div class="said">${fmt(s.said)} said:</div>`:''}<div class="headline">${fmt(s.headline)}</div>${s.body?`<div class="said sbody">${fmt(s.body)}</div>`:''}</div>`;
+  h+=`<div class="pod-pill">${POD}</div><div class="thin-arrow">${ARROW}</div>`;
+  return `<div class="st ${S.filled?'top':''}" style="position:absolute;inset:0">${h}</div>`;
+},
+'light-card'(s){
+  let h=photo(s.photo,s.photo_pos,'light-card',s.photo_geo)+`<div class="pod-top">${POD}</div>`;
+  if(s.kind==='cover'){
+    h+=`<div class="card cover-card" data-fit="520"><div class="headline">${fmt(s.headline)}</div>${s.name?`<div class="byline-c"><b>${fmt(s.name)}</b><br>${fmt(s.role||'')}</div>`:''}</div>`;
+    if(s.tag) h+=`<div class="tag">${fmt(s.tag)}</div>`;
+    h+=`<div class="chev">${CHEV}</div>`;
+  } else if(s.kind==='stack'){
+    h+=`<div class="stack">${s.title?`<div class="card"><div class="title">${fmt(s.title)}</div></div>`:''}${(s.items||[]).map(i=>`<div class="card"><div class="t">${fmt(i.t)}</div><div class="s">${fmt(i.s)}</div></div>`).join('')}</div><div class="chev sm">${CHEV}</div>`;
+  } else {
+    // step: headline card, body card, closing card stacked from the bottom
+    if(s.headline) h+=`<div class="card h-card" data-pos="h"><div class="headline">${fmt(s.headline)}</div></div>`;
+    if(s.body) h+=`<div class="card b-card" data-pos="b">${fmt(s.body)}</div>`;
+    if(s.closing) h+=`<div class="card c-card" data-pos="c">${fmt(s.closing)}</div>`;
+    h+=`<div class="chev sm">${CHEV}</div>`;
+  }
+  return `<div class="lc ${S.filled?'top':''} ${s.kind==='cover'?'cov':''}" style="position:absolute;inset:0">${h}</div>`;
+},
+'split-qa'(s){
+  if(s.kind==='cover'){
+    return `<div class="sq cover" style="position:absolute;inset:0">
+      <div class="ph" style="top:90px">${img(s.photo_top,s.pos_top,'','split-qa')}</div>
+      <div class="ph" style="bottom:${S.tall?260:90}px">${img(s.photo,s.photo_pos,'','split-qa')}</div>
+      <div class="win" data-fit="420"><span class="dots">•••</span><span class="x">×</span><span class="go">›</span>
+      <div class="t">${fmt(s.headline)}</div>${s.name?`<div class="s"><b>${fmt(s.name)}</b><br>${fmt(s.role||'')}</div>`:''}</div></div>`;
+  }
+  const cap=s.caption_color||'#feab32';
+  return `<div class="sq" style="position:absolute;inset:0;--cap:${cap}">
+    <div class="half top">${img(s.photo_top,s.pos_top,'','split-qa')}${s.top?`<div class="cap"><span>${fmt(s.top)}</span></div>`:''}</div>
+    <div class="half bot">${img(s.photo,s.photo_pos,'','split-qa')}${s.bottom?`<div class="cap"><span>${fmt(s.bottom)}</span></div>`:''}</div>
+    <div class="divider"></div></div>`;
+},
+'split-mono'(s){
+  return `<div class="sm" style="position:absolute;inset:0">
+    <div class="half top">${img(s.photo,s.photo_pos,'','split-mono-top')}</div>
+    <div class="half bot">${img(s.photo_bottom||s.photo,s.pos_bottom,'','split-mono-bot')}</div>
+    <img class="logo" src="${A}/props/logo-tesm.png">
+    <div class="band" data-fit="430">${s.number?`<span class="hl">${String(s.number).padStart(2,'0')}.</span> `:''}${fmt(s.headline)}${s.body?`<div style="font-weight:500;font-size:30px;margin-top:10px">${fmt(s.body)}</div>`:''}</div></div>`;
+},
+'quote-collection'(s){
+  let h=photo(s.photo,s.photo_pos,'quote-collection',s.photo_geo)+(s.photo?shade(s.shade??0.75):'');
+  if(s.kind==='cover') return `<div class="qc cover" style="position:absolute;inset:0">${h}<div class="text"><div class="chead">${fmt(s.headline)}</div></div><svg class="arr" width="70" height="30" viewBox="0 0 70 30"><path d="M2 15H66M52 3L66 15L52 27" stroke="#ffffff" stroke-width="3" fill="none"/></svg></div>`;
+  return `<div class="qc" style="position:absolute;inset:0">${h}<div class="num">${String(s.number).padStart(2,'0')}</div>
+    <div class="text" data-fit="760"><div class="head">${fmt(s.headline)}</div><div class="quote">${fmt(s.quote)}</div>
+    <div class="who"><b>${fmt(s.name)}</b><br>${fmt(s.role)}<i>${fmt(s.episode)}</i></div></div>
+    <div class="foot">${POD} <img src="${A}/badges/spotify.png" style="height:30px;width:30px;object-fit:cover;object-position:left"><img src="${A}/badges/apple-podcasts.png" style="height:30px;width:30px;object-fit:cover;object-position:left"></div>
+    <svg class="arr" width="70" height="30" viewBox="0 0 70 30"><path d="M2 15H66M52 3L66 15L52 27" stroke="#ffffff" stroke-width="3" fill="none"/></svg></div>`;
+},
+'resources'(s){
+  if(s.kind==='cover') return `<div class="rs cover" style="position:absolute;inset:0"><img class="bb" src="${A}/props/billboard.png"><div class="star">✱</div>
+    <div class="bbtext" data-fit="330">${fmt(s.headline)}</div>${s.kicker?`<div class="scrib">${fmt(s.kicker)}</div>`:''}</div>`;
+  return `<div class="rs" style="position:absolute;inset:0">${photo(s.photo,s.photo_pos,'resources',s.photo_geo)}
+    <div class="card" data-fit="560"><div class="q"><span>${fmt(s.quote)}</span></div><div class="att">${fmt(s.attribution)}</div></div>
+    <div class="foot">${POD} ${listen().replace('Listen on','')}</div></div>`;
+},
+'qa-captions'(s){
+  let h=photo(s.photo,s.photo_pos,'dark-overlay',s.photo_geo)+(s.photo?shade(s.shade):'');
+  h+=`<div class="cap" data-fit="${S.filled?(S.tall?700:((S.faceTop/(S.tall?1920:1350))>=0.29?Math.min(430,S.faceTop-40-130):300)):(S.tall?640:520)}"><span>${fmt(s.caption)}</span>${s.who?`<div class="who">${fmt(s.who)}</div>`:''}</div>`;
+  return `<div class="qa ${S.tall?'tall':''} ${(S.filled&&(S.faceTop/(S.tall?1920:1350))>=0.29)?'top':''}" style="position:absolute;inset:0">${h}</div>`;
+},
+'quote-square'(s){
+  return `<div class="qs ${s.variant==='b'?'b':'a'}"><div class="rect"></div>
+    <div class="clip">${s.cutout?`<img src="${s.cutout}">`:''}</div>
+    <div class="qm">“</div>
+    <div class="q" data-fit="170">${fmt(s.quote)}</div>
+    <div class="who"><b>${fmt(s.name)}</b><br><b>${fmt(s.role||'')}</b>${s.sub?`<br><i>${fmt(s.sub)}</i>`:''}</div></div>`;
+},
+'quote-card'(s){
+  return `<div class="qd" style="position:absolute;inset:0">
+    <div class="line" style="left:-60px;top:-60px;width:520px;height:330px"></div>
+    <div class="line" style="left:580px;top:150px;width:700px;height:400px"></div>
+    <div class="line" style="left:560px;top:1080px;width:300px;height:500px"></div>
+    <div class="paper"></div><div class="tape"></div>
+    <div class="qm" style="left:185px;top:130px">”</div>
+    <div class="qtext" data-fit="430">${fmt(s.quote)}</div>
+    <div class="qname">${fmt(s.name)}</div>
+    <div class="qm" style="left:535px;top:1000px">”</div>
+    ${s.cutout?`<img class="cut" src="${s.cutout}">`:''}
+    <div class="foot"><div class="pn">The Earlystage Marketer Podcast</div>${listen()}</div></div>`;
+},
+'cta-dotted'(s){
+  return `<div class="cd" style="position:absolute;inset:0"><div class="shadow"></div><div class="card">
+    <div class="h">Comment “<em>${fmt(s.keyword||'EPISODE')}</em>” and we’ll DM you the full episode.</div>
+    <div class="p">Hear ${fmt(s.guest_first)} break this down on The EarlyStage Marketer Podcast: ${fmt(tp(s.episode_title))}</div>
+    <div class="pn">${POD}</div>${listen()}</div>
+    <div class="heart" style="position:absolute;left:660px;top:150px;width:120px;height:120px">${scallop('#000')}${HEART.replace('#f1e3b9','#fffef7')}</div>
+    <div class="lss">LIKE, SAVE& SHARE</div></div>`;
+},
+'cta-cracked'(s){
+  return `<div class="cc" style="position:absolute;inset:0"><img class="crack" src="${A}/props/crack-overlay.png">
+    <div class="heart">${scallop('#000')}${HEART}</div>
+    <div class="h" data-fit="560">Listen to ${fmt(s.guest_first)} explain this in The EarlyStage Marketer Podcast: ${fmt(tp(s.episode_title))} Comment ${fmt(s.keyword||'EPISODE')} and we will send you the link.</div>
+    <div class="pn" data-after-h>${POD}</div><div class="listen" data-after-h2>${listen().replace(/<div class="listen">|<\/div>$/g,'')}</div>
+    <div class="lss">LIKE, SAVE& SHARE</div></div>`;
+}
+};
+
+const tpl = T[S.template];
+if(!tpl){ QC.push('Unknown template: '+S.template); root.innerHTML='<h1 style="color:red">Unknown template</h1>'; }
+else root.innerHTML = tpl(S);
+
+// ---------- layout passes ----------
+function shrink(box){
+  const max=+box.dataset.fit; let guard=0;
+  const hd=box.closest('.st.top')&&box.querySelector('.headline');   // product quotes: shrink the quote first, keep the line under it readable
+  if(hd){ while(box.scrollHeight>max && guard++<30){ const fs=parseFloat(getComputedStyle(hd).fontSize); if(fs<=44) break; hd.style.fontSize=(fs*0.95)+'px'; } }
+  const sized=[...box.querySelectorAll('*')].filter(e=>e.children.length===0||e.classList.contains('headline')).concat([box]);
+  while(box.scrollHeight>max && guard++<40){
+    sized.forEach(e=>{const fs=parseFloat(getComputedStyle(e).fontSize); if(fs>22) e.style.fontSize=(fs*0.95)+'px';});
+  }
+  if(box.scrollHeight>max) QC.push(`Text still too long after shrinking (${box.scrollHeight}px > ${max}px). Cut the copy.`);
+}
+document.fonts.ready.then(()=>{
+  document.querySelectorAll('[data-fit]').forEach(shrink);
+  // light-card step: stack cards upward from the bottom
+  const lc=document.querySelector('.lc'); if(lc){
+    if(S.filled){ let yy=70; ['h','b','c'].forEach(k=>{const c=lc.querySelector(`[data-pos="${k}"]`); if(!c) return; c.style.top=yy+'px'; yy+=c.offsetHeight+14; if(yy-14>lim()) QC.push('Text boxes run down into the face. Split the text across two slides.');}); }
+    let y=(S.tall?1920:1350)-118; const order=S.filled?[]:['c','b','h'];
+    order.forEach(k=>{const c=lc.querySelector(`[data-pos="${k}"]`); if(!c) return; y-=c.offsetHeight; c.style.top=y+'px'; y-=(k==='b'?40:18);});
+    const kick=lc.querySelector('[data-kicker]'); const card=lc.querySelector('.cover-card');
+    if(kick&&card){ kick.style.top=(card.offsetTop-kick.offsetHeight-14)+'px'; }
+  }
+  const cc=document.querySelector('.cc'); if(cc){ const h=cc.querySelector('.h'); const b=h.offsetTop+h.offsetHeight;
+    cc.querySelector('[data-after-h]').style.top=(b+40)+'px'; cc.querySelector('[data-after-h2]').style.top=(b+84)+'px'; }
+  // face safety: text block must not cover the upper 42% of the frame where the face sits
+  const faceLine=(S.tall?1920:1350)*0.42;
+  document.querySelectorAll('.lc.top .cover-card').forEach(t=>{ if(t.offsetTop+t.offsetHeight>lim()) QC.push('Cover title box runs down into the face. Shorten the headline.'); });
+  document.querySelectorAll('.dk.top .text,.st.top .text,.qa.top .cap').forEach(t=>{ if(S.faceTop && !t.closest('.qa:not(.top)') && t.offsetTop+t.offsetHeight>lim()) QC.push('Text block runs down into the face. Shorten copy.'); });
+  document.querySelectorAll('.dk:not(.top) .text,.st:not(.top) .text,.lc:not(.top) .h-card').forEach(t=>{ if(t.offsetTop<faceLine && S.photo) QC.push('Text block rises into the face area. Shorten copy.'); });
+  // missing images
+  const imgs=[...document.images]; Promise.all(imgs.map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r;})))
+    .then(()=>{ imgs.forEach(i=>{ if(!i.naturalWidth) QC.push('Image failed to load: '+i.getAttribute('src')); }); window.RENDER_DONE=true; });
+});
+</script>
+</body>
+</html>
